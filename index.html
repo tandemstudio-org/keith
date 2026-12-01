@@ -41,24 +41,29 @@ body:not(.px-on) { background: #ffd23f url("data:image/svg+xml,%3Csvg xmlns='htt
 .hm-shelf { display: flex; flex-direction: column; gap: 14px; }
 .hm-label { margin: 2px 0 0 2px; line-height: 0; }
 .hm-myapps { height: 40px; width: auto; overflow: visible; }
-/* app directory: Keith holding his iPad, the apps live on its screen */
-.hm-stage { position: relative; width: 100%; margin-top: 4px; }
-.hm-me { display: block; width: 100%; height: auto; filter: drop-shadow(5px 6px 0 rgba(20, 20, 20, .9)); }
-.hm-screen { position: absolute; left: 13.6%; top: 53.15%; width: 58.1%; height: 33.5%; border-radius: 1.6% / 2.2%; overflow: hidden; container-type: inline-size;
-  background: radial-gradient(circle at 20% 20%, #ff8ac4 0 18%, transparent 19%), radial-gradient(circle at 85% 80%, #7b4fe0 0 22%, transparent 23%), linear-gradient(160deg, #3d7bff, #1f5fd6 60%, #173f9e);
-  display: flex; flex-direction: column; }
-.hm-status { display: flex; justify-content: space-between; padding: 1.6cqw 3.4cqw 0; font-family: var(--round); font-weight: 600; font-size: max(8px, 3.4cqw); color: #fff; opacity: .9; }
-.hm-home { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); align-content: center; gap: 2cqw; padding: 0 3cqw 3cqw; }
-.hm-tile { display: flex; flex-direction: column; align-items: center; gap: 1.6cqw; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
-.hm-tile:hover { transform: translateY(-2px) rotate(-2deg); }
-.hm-tile:active { transform: scale(.92); }
-.hm-tile:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 8px; }
-.hm-ic { width: 19cqw; aspect-ratio: 1; border-radius: 24%; overflow: hidden; display: block; background: #1b1c20; border: max(2px, .9cqw) solid var(--ink); box-shadow: .8cqw 1cqw 0 rgba(20, 20, 20, .55); }
-.hm-ic img, .hm-ic svg { width: 100%; height: 100%; display: block; }
-.hm-tl { font-family: var(--round); font-weight: 600; font-size: max(9px, 3.6cqw); line-height: 1.1; text-align: center; white-space: nowrap; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
-.hm-tap { margin: 6px 0 0; align-self: center; font-family: var(--round); font-weight: 600; font-size: 1.05rem; background: #fff; border: 3.5px solid var(--ink); border-radius: 18px 22px 16px 24px; padding: 8px 16px; transform: rotate(1.5deg); box-shadow: 4px 5px 0 var(--ink); }
-.hm-made { margin: 0; font-family: var(--round); font-weight: 500; font-size: .9rem; text-align: center; }
-.hm-made a { color: inherit; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* app directory: a home-screen style grid of big icons */
+.hm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.hm-app { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 18px 18px 42px 12px; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .1s ease; }
+.hm-app > :not(.hm-frame) { position: relative; }
+.hm-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hm-frame path { stroke: var(--ink); stroke-width: 4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hm-frame .sh { fill: var(--c); }
+.hm-frame .fr { fill: #fff; }
+.hm-app:active { transform: translate(3px, 4px); }
+.hm-app:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; border-radius: 10px; }
+.hm-icon { width: clamp(78px, 26vw, 104px); aspect-ratio: 1; border-radius: 24%; overflow: hidden; display: block; border: 3.5px solid var(--ink); transform: rotate(-4deg); background: var(--ink); box-shadow: 4px 5px 0 var(--ink); }
+.hm-app:nth-child(2) .hm-icon { transform: rotate(4deg); }
+.hm-app:nth-child(3) .hm-icon { transform: rotate(-2deg); }
+.hm-app:nth-child(4) .hm-icon { transform: rotate(5deg); }
+.hm-icon img, .hm-icon svg { width: 100%; height: 100%; display: block; }
+.hm-txt { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.hm-name { display: block; font-family: var(--round); font-weight: 700; font-size: 1.28rem; line-height: 1.05; letter-spacing: .005em; }
+.hm-desc { display: block; margin-top: 5px; font-family: var(--round); font-weight: 500; font-size: .9rem; line-height: 1.25; color: #3d3a35; text-wrap: balance; }
+.hm-play { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 14px 0 16px; border-radius: 99px; background: var(--c); color: #fff; border: 3px solid var(--ink); font-family: var(--round); font-weight: 700; font-size: .95rem; letter-spacing: .02em; transform: rotate(-2deg); box-shadow: 2px 3px 0 var(--ink); }
+.hm-play svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 359px) { .hm-grid { gap: 14px 10px; } .hm-app { padding: 14px 12px 38px 8px; } .hm-name { font-size: 1.1rem; } .hm-desc { font-size: .82rem; } }
+.hm-art { margin-top: 2px; }
+.hm-hero { display: block; width: 100%; height: auto; max-height: 220px; overflow: visible; }
 
 /* ---------- pixelry shell ---------- */
 .px { position: fixed; inset: 0; background: var(--px-bg); color: var(--px-text); font-family: var(--ui);
@@ -180,7 +185,7 @@ body:not(.px-on) { background: #ffd23f url("data:image/svg+xml,%3Csvg xmlns='htt
 .px-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) {
-  .px-sheet, .px-sheet.open, .px-scrim, .px-toast, .hm-tile, .px-thumb { transition: none; }
+  .px-sheet, .px-sheet.open, .px-scrim, .px-toast, .hm-app, .px-thumb { transition: none; }
 }
 
 </style>
@@ -197,21 +202,34 @@ body:not(.px-on) { background: #ffd23f url("data:image/svg+xml,%3Csvg xmlns='htt
   </header>
   <nav class="hm-shelf" aria-label="My apps">
     <h2 class="hm-label"><svg class="hm-myapps" viewBox="0 0 550 164" role="img" aria-label="My apps"><g filter="url(#hmWob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#141414" stroke-width="22"><path transform="translate(24 19) rotate(-3 32 50)" d="M0 100V0L32 56L64 0V100"/><path transform="translate(118 27) rotate(4 27 50)" d="M0 0L27 48L54 0 M27 48V100"/><path transform="translate(246 22) rotate(-5 27 50)" d="M0 100L27 0L54 100 M11 64H43"/><path transform="translate(330 29) rotate(3 22 50)" d="M0 100V0H20C50 0 50 54 20 54H0"/><path transform="translate(404 24) rotate(-4 22 50)" d="M0 100V0H20C50 0 50 54 20 54H0"/><path transform="translate(478 19) rotate(5 24 50)" d="M46 14C38 -4 4 -2 4 24C4 50 46 44 46 74C46 104 6 104 0 86"/></g><g stroke-width="10"><path transform="translate(24 19) rotate(-3 32 50)" d="M0 100V0L32 56L64 0V100" stroke="#1f5fd6"/><path transform="translate(118 27) rotate(4 27 50)" d="M0 0L27 48L54 0 M27 48V100" stroke="#ff4fa0"/><path transform="translate(246 22) rotate(-5 27 50)" d="M0 100L27 0L54 100 M11 64H43" stroke="#ff8a1f"/><path transform="translate(330 29) rotate(3 22 50)" d="M0 100V0H20C50 0 50 54 20 54H0" stroke="#14a84b"/><path transform="translate(404 24) rotate(-4 22 50)" d="M0 100V0H20C50 0 50 54 20 54H0" stroke="#e8322b"/><path transform="translate(478 19) rotate(5 24 50)" d="M46 14C38 -4 4 -2 4 24C4 50 46 44 46 74C46 104 6 104 0 86" stroke="#7b3fd0"/></g></g></svg></h2>
-    <div class="hm-stage">
-      <img class="hm-me" src="assets/keith-pop.webp" width="800" height="1063" alt="Keith holding up his iPad">
-      <div class="hm-screen">
-        <div class="hm-status"><span>Keith's iPad</span><span>100%</span></div>
-        <div class="hm-home">
-          <a class="hm-tile" href="doodle-deck.html"><span class="hm-ic"><img src="assets/brand/doodle-deck-icon.svg" alt=""></span><span class="hm-tl">Doodle Deck</span></a>
-          <a class="hm-tile" href="#pixelry"><span class="hm-ic" id="pxIcon"></span><span class="hm-tl">Pixelry</span></a>
-          <a class="hm-tile" href="bloop.html"><span class="hm-ic"><img src="assets/brand/bloop-icon.svg" alt=""></span><span class="hm-tl">Bloop</span></a>
-          <a class="hm-tile" href="critter-kit.html"><span class="hm-ic"><img src="assets/brand/critter-kit-icon.svg" alt=""></span><span class="hm-tl">Critter Kit</span></a>
-        </div>
-      </div>
+    <div class="hm-grid">
+    <a class="hm-app" href="doodle-deck.html" style="--c:#e8322b">
+      <svg class="hm-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M5 11Q52 8 99 10Q100 55 99 99Q52 98 5 99Q4 55 5 11Z"/><path class="fr" d="M1.5 2Q48 0 94.5 1.5Q96 46 94 91Q48 92.5 1.5 91Q0.5 46 1.5 2Z"/></svg>
+      <span class="hm-icon"><img src="assets/brand/doodle-deck-icon.svg" alt=""></span>
+      <span class="hm-txt"><span class="hm-name">Doodle Deck</span><span class="hm-desc">52 creatures drawn the way I draw. Every one tells a joke.</span></span>
+      <span class="hm-play" aria-hidden="true">Play<svg viewBox="0 0 24 24"><path d="M5 12.5h12M12 6.5l6 6-6 6"/></svg></span>
+    </a>
+    <a class="hm-app" href="#pixelry" style="--c:#1f5fd6">
+      <svg class="hm-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M5 11Q52 8 99 10Q100 55 99 99Q52 98 5 99Q4 55 5 11Z"/><path class="fr" d="M1.5 2Q48 0 94.5 1.5Q96 46 94 91Q48 92.5 1.5 91Q0.5 46 1.5 2Z"/></svg>
+      <span class="hm-icon" id="pxIcon"></span>
+      <span class="hm-txt"><span class="hm-name">Pixelry</span><span class="hm-desc">Color tiny squares one at a time and make pixel art.</span></span>
+      <span class="hm-play" aria-hidden="true">Play<svg viewBox="0 0 24 24"><path d="M5 12.5h12M12 6.5l6 6-6 6"/></svg></span>
+    </a>
+    <a class="hm-app" href="bloop.html" style="--c:#14a84b">
+      <svg class="hm-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M5 11Q52 8 99 10Q100 55 99 99Q52 98 5 99Q4 55 5 11Z"/><path class="fr" d="M1.5 2Q48 0 94.5 1.5Q96 46 94 91Q48 92.5 1.5 91Q0.5 46 1.5 2Z"/></svg>
+      <span class="hm-icon"><img src="assets/brand/bloop-icon.svg" alt=""></span>
+      <span class="hm-txt"><span class="hm-name">Bloop</span><span class="hm-desc">Tap the pads, make a beat, play it on repeat.</span></span>
+      <span class="hm-play" aria-hidden="true">Play<svg viewBox="0 0 24 24"><path d="M5 12.5h12M12 6.5l6 6-6 6"/></svg></span>
+    </a>
+    <a class="hm-app" href="critter-kit.html" style="--c:#7b4fe0">
+      <svg class="hm-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M5 11Q52 8 99 10Q100 55 99 99Q52 98 5 99Q4 55 5 11Z"/><path class="fr" d="M1.5 2Q48 0 94.5 1.5Q96 46 94 91Q48 92.5 1.5 91Q0.5 46 1.5 2Z"/></svg>
+      <span class="hm-icon"><img src="assets/brand/critter-kit-icon.svg" alt=""></span>
+      <span class="hm-txt"><span class="hm-name">Critter Kit</span><span class="hm-desc">Build silly critters out of pieces, or draw my own pieces.</span></span>
+      <span class="hm-play" aria-hidden="true">Play<svg viewBox="0 0 24 24"><path d="M5 12.5h12M12 6.5l6 6-6 6"/></svg></span>
+    </a>
     </div>
-    <p class="hm-tap">Tap an app on my iPad!</p>
   </nav>
-  <p class="hm-made">Part of <a href="https://tandemstudio.org">Tandem Studio</a>.</p>
+  <div class="hm-art"><svg class="hm-hero" viewBox="0 0 360 200" aria-hidden="true"><g filter="url(#hmWob)"><path d="M147.1 87.0L136.7 81.0 M161.0 73.1L155.0 62.7 M180.0 68.0L180.0 56.0 M199.0 73.1L205.0 62.7 M212.9 87.0L223.3 81.0 M218.0 106.0L230.0 106.0 M212.9 125.0L223.3 131.0" stroke="#141414" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M171.8 5.1L178.2 -2.6 M174.9 10.4L184.7 8.7 M173.8 16.5L182.5 21.5" stroke="#141414" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M244.7 33.0L238.3 25.4 M261.4 26.1L260.5 16.2 M279.0 30.0L284.0 21.4" stroke="#141414" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M146 168q6 -8 4 -18M156 172q8 -10 6 -24M48 112q-8 6 -10 16M40 100q-10 8 -12 22M318 160q8 -6 8 -16M326 172q10 -8 10 -22M228 128q-6 6 -6 14" stroke="#141414" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="rotate(-5 98 18)" stroke="#141414" stroke-width="4.5" stroke-linejoin="round"><rect x="50" y="9" width="92" height="18" fill="#ffd23f"/><path d="M78 9V27M110 9V27" fill="none" stroke-width="3"/><rect x="34" y="9" width="16" height="18" rx="3" fill="#ff4fa0"/><path d="M142 9L164 18L142 27Z" fill="#f5c9a6"/><path d="M156 15L164 18L156 21Z" fill="#141414"/></g><path d="M180 96C180 80 158 76 154 93C150 110 176 122 180 134C184 122 210 110 206 93C202 76 180 80 180 96Z" fill="#ff4fa0" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M94 84L72 60L62 24 M96 84L118 60L128 22 M97 118L78 144L68 172 M98 118L120 138L138 156" stroke="#141414" stroke-width="19"/><path d="M95 74L98 118" stroke="#141414" stroke-width="32"/><path d="M94 84L72 60L62 24 M96 84L118 60L128 22 M97 118L78 144L68 172 M98 118L120 138L138 156" stroke="#e8322b" stroke-width="9"/><path d="M95 74L98 118" stroke="#e8322b" stroke-width="22"/></g><circle cx="95" cy="50" r="19" fill="#e8322b" stroke="#141414" stroke-width="5"/><ellipse cx="88" cy="49" rx="5.6" ry="7" fill="#fff" stroke="#141414" stroke-width="2.6"/><circle cx="89.4" cy="51.6" r="2.8" fill="#141414"/><circle cx="88.4" cy="50.4" r="1" fill="#fff"/><ellipse cx="102" cy="49" rx="5.6" ry="7" fill="#fff" stroke="#141414" stroke-width="2.6"/><circle cx="103.4" cy="51.6" r="2.8" fill="#141414"/><circle cx="102.4" cy="50.4" r="1" fill="#fff"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M266 90L242 102L220 92 M266 90L292 70L302 42 M272 124L252 150L256 180 M272 124L294 146L308 172" stroke="#141414" stroke-width="19"/><path d="M264 80L272 124" stroke="#141414" stroke-width="32"/><path d="M266 90L242 102L220 92 M266 90L292 70L302 42 M272 124L252 150L256 180 M272 124L294 146L308 172" stroke="#1f5fd6" stroke-width="9"/><path d="M264 80L272 124" stroke="#1f5fd6" stroke-width="22"/></g><circle cx="264" cy="56" r="19" fill="#1f5fd6" stroke="#141414" stroke-width="5"/><ellipse cx="257" cy="55" rx="5.6" ry="7" fill="#fff" stroke="#141414" stroke-width="2.6"/><circle cx="255" cy="56.6" r="2.8" fill="#141414"/><circle cx="254" cy="55.4" r="1" fill="#fff"/><ellipse cx="271" cy="55" rx="5.6" ry="7" fill="#fff" stroke="#141414" stroke-width="2.6"/><circle cx="269" cy="56.6" r="2.8" fill="#141414"/><circle cx="268" cy="55.4" r="1" fill="#fff"/><rect x="314" y="30" width="13" height="13" fill="#ffd23f" stroke="#141414" stroke-width="4" transform="rotate(12 320 36)"/><rect x="330" y="54" width="13" height="13" fill="#14a84b" stroke="#141414" stroke-width="4" transform="rotate(-10 336 60)"/><rect x="308" y="6" width="13" height="13" fill="#ff4fa0" stroke="#141414" stroke-width="4" transform="rotate(-6 314 12)"/></g></svg></div>
 </div>
 
 <div class="px" id="px" hidden>
